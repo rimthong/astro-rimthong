@@ -21,15 +21,15 @@ DiskGoblin was a clean, deterministic software sandbox: a Rust filesystem scanne
 
 So I picked a real itch to scratch. Every time I looked at iPad photo booth apps for an occasional party or work event, the options were either clunky, missing basic features I wanted, or priced like enterprise SaaS subscriptions. I wanted an offline-first iPad photo booth with playful personality, AI virtual backgrounds, animated GIFs, smart Canon SELPHY CP1500 printing, and optional self-hosted digital sharing — built in time for our company holiday party.
 
-That became **[MimicBooth](/projects/mimicbooth)**. Over six weeks (November 8 to December 20, 2026), I shipped **54 scoped issues (`MB-000`–`MB-054`)**, **73 pull requests**, **50 logged coding-agent runs**, **174 automated core tests**, and **9 TestFlight builds** — much of it orchestrated remotely from a beach in **Saint Martin**, and tested live at our **Dialogue Joyeuses Fêtes 2026** party.
+That became **[MimicBooth](/projects/mimicbooth)**. Over six weeks (November 8 to December 20, 2026), I shipped **54 scoped issues (`MB-000`–`MB-054`)**, **73 pull requests**, **50 logged coding-agent runs**, **174 automated core tests**, and **9 TestFlight builds** — finishing the final sprint remotely from a beach in **Saint Martin** the week before our **Dialogue Joyeuses Fêtes 2026** holiday party.
 
 Here is how the remote setup worked, where physical reality humbled the agents, and why human judgment turned out to be the real bottleneck.
 
 ---
 
-## 1. Orchestrating a Home Mac Mini from a Beach in Saint Martin
+## 1. The Final-Week Sprint from a Beach in Saint Martin
 
-The headline setup sounds slightly absurd, so let's make it concrete: I was not trying to run Xcode builds over spotty beach Wi-Fi.
+The headline setup sounds slightly absurd, so let's make it concrete: I didn't spend six weeks on vacation (sadly!) — I was in **Saint Martin** for the final week before the party, and I was not trying to run Xcode builds over spotty beach Wi-Fi.
 
 My **Mac mini** stayed plugged in at home running **herdr**, which I accessed remotely from my phone on the beach using **heelr** over **Tailscale**. When I needed to cut a signed TestFlight build or inspect an archive, I opened my **MacBook Air** at a picnic table; the rest of the time, I was reviewing specs, triaging issues, and dispatching agent runs from my phone between sets on the beach calisthenics bars.
 
@@ -148,14 +148,32 @@ Once the app was running in my hands on iPad, practical UX issues popped up imme
   </figcaption>
 </figure>
 
-### Moment 3: Party Night vs. Venue Wi-Fi (`MB-052`–`MB-053`)
-We brought the iPad to our **Dialogue holiday party** — and the booth was a hit. People loved the countdown, the animated loops, and the festive Roulette virtual backgrounds.
+### Moment 3: Party Night, Venue Wi-Fi, and the Surprise Hit (`MB-052`–`MB-053`)
+We brought the iPad to our **Dialogue holiday party** — and the booth was a hit. People loved the countdown, the animated loops, and the festive Roulette virtual backgrounds. The sleeper favorite for a work party turned out to be **one-tap Post to Slack** (something I hadn't really seen in off-the-shelf photo booth apps — watching strips roll live into the company party channel gave the booth instant energy across the room).
 
 Of course, real-world event ops struck right on cue: the **printer wouldn't cooperate with the venue network** that night.
 
-Because MimicBooth was designed **offline-first** (`ADR-003`), nobody lost a single photo. Every raw original and rendered strip was durably written to the iPad's local storage. The next week, I sat down with my Canon CP1500 at home to print everyone's strips from **Host Gallery → Pair Strips** — and immediately noticed a gap: `SessionRecord` hadn't persisted which virtual background each guest had picked, and Pair Strips didn't let me add or change virtual backgrounds!
+Because MimicBooth was designed **offline-first** (`ADR-003`), it still saved the day — nobody lost a single photo, and every raw original and rendered strip stayed safely on the iPad so I can print strips on request afterward. When I sat down with my Canon CP1500 at home to test printing from **Host Gallery → Pair Strips**, I immediately noticed a gap: `SessionRecord` hadn't persisted which virtual background each guest had picked, and Pair Strips didn't let me add or change virtual backgrounds!
 
 Two issues later (`MB-052` and `MB-053`), sessions save their render settings durably, and Host Gallery lets you swap photo filters or **retroactively apply Apple Vision AI Person Cutout + virtual backgrounds** to already-captured photos right inside Pair Strips and Session Detail.
+
+<figure class="my-8 max-w-sm mx-auto">
+  <button
+    type="button"
+    class="group relative block w-full cursor-zoom-in rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+    aria-label="Enlarge MimicBooth Post to Slack sharing screenshot"
+    aria-haspopup="dialog"
+    data-lightbox-src="/mimicbooth-sharing.jpg"
+    data-lightbox-alt="MimicBooth Guest Mode sharing screen showing Send by Email, Text me the link, Post to Slack confirmation message, and Post to Discord"
+    data-lightbox-caption="One-tap Post to Slack was a huge hit at the company holiday party — strips drop straight into the event channel while bot tokens stay safely on the Cloudflare relay."
+  >
+    <img src="/mimicbooth-sharing.jpg" alt="MimicBooth Guest Mode sharing screen with Post to Slack confirmation" class="w-full h-auto rounded-2xl shadow-md transition duration-200 group-hover:shadow-lg" loading="lazy" decoding="async" />
+    <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 group-hover:text-primary">Click to enlarge screenshot</span>
+  </button>
+  <figcaption class="mt-2 text-center text-xs sm:text-sm text-slate-500">
+    One-tap <strong>Post to Slack</strong> turned out to be the sleeper hit of the work party.
+  </figcaption>
+</figure>
 
 ### Moment 4: Calibrating Paper with a Phone Photo (`MB-054`)
 Once I printed the first real paired strips on the Canon SELPHY CP1500, I held the sheet up to the light and snapped a phone photo:
