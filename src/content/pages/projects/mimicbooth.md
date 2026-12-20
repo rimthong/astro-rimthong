@@ -11,11 +11,11 @@ seo:
     src: '/mimicbooth-showcase.jpg'
 ---
 
-**MimicBooth** is an offline-first iPad (and iPhone) photo booth built for real parties and work events — without recurring per-event subscriptions, mandatory cloud accounts, or fragile venue Wi-Fi dependencies.
+**MimicBooth** is an offline-first iPad (and iPhone) photo booth built for real parties and work events, without recurring per-event subscriptions, mandatory cloud accounts, or fragile venue Wi-Fi dependencies.
 
-It captures branded photo strips and animated GIF loops directly to local app-private storage, pairs cleanly with AirPrint dye-sublimation printers like the **Canon SELPHY CP1500**, and optionally connects to a self-hosted **Cloudflare Workers + R2 + D1** relay for instant QR, Email, SMS, Slack, and Discord sharing.
+It saves branded photo strips and animated GIF loops directly to local app-private storage, works with AirPrint dye-sublimation printers like the **Canon SELPHY CP1500**, and optionally connects to a self-hosted **Cloudflare Workers + R2 + D1** relay for QR, Email, SMS, Slack, and Discord sharing.
 
-- **Availability:** Currently in **TestFlight** beta. Planning a **free release** and **open-source** codebase (bring your own Cloudflare hosting), with an optional hosted tier under consideration for anyone who wants a zero-fuss setup.
+- **Availability:** Currently in **TestFlight** beta. Planning a **free release** and **open-source** codebase (bring your own Cloudflare hosting), with an optional paid hosted tier under consideration for anyone who wants a no-fuss setup.
 - **Want to test it for a holiday party?** **[Reach out on the contact page](/contact)** for a TestFlight invite.
 - **Engineering Story:** **[Building MimicBooth with Coding Agents (From a Beach in Saint Martin to a Holiday Party)](/blog/building-mimicbooth-with-coding-agents)**
 
@@ -23,13 +23,13 @@ It captures branded photo strips and animated GIF loops directly to local app-pr
 
 ## Key Features
 
-- **Offline-first & durable by default:** Capturing, composing strips and GIFs, and resetting for the next guest all work with zero internet access. Raw originals and composed strips are durably flushed to disk before acknowledging completion, so even if venue Wi-Fi or printing drops mid-party, every photo is safe in Host Gallery for post-event printing and export.
-- **Three templates + animated GIF loops:** Single Photo (`1_shot`), classic 3-Shot Strip (`3_strip`), and 4-Shot Grid (`4_grid`), plus optional looping animated GIFs rendered on-device from the same captured shots.
-- **Virtual backgrounds & Roulette:** Supports both **Apple Vision on-device AI Person Cutout** (no physical backdrop required) and **Greenscreen chroma-key**, with a **Roulette** mode that puts a different uploaded background behind each shot in a strip.
-- **Smart Dual 2×6" CP1500 printing:** Standard 4×6" dye-sub printers normally print two identical 2×6" strips per sheet. MimicBooth lets guests capture up to 4 sets in a visit and pair any two sets side-by-side onto a single 4×6" sheet (with calibrated CP1500 outer margins, center cut ticks, and bottom tear-line safe area), alongside 4×6" Postcard Collage and 4×6" Full Photo layouts.
-- **Fully customizable per-format strip footers:** Use generated Title + Subtitle + Logo branding, or upload custom PNG (preserving transparency) and JPEG footer artwork with **Fit (No Crop)** or **Fill (Edge-to-Edge)** sizing — including optional per-print-format overrides (`Digital`, `Dual 2×6"`, `4×6" Collage`, `4×6" Full Photo`) with a live multi-format preview in the Event Editor.
-- **Host Gallery with retroactive editing:** Protected behind a salted Host PIN (`Keychain`) and designed to pair with iPadOS Guided Access. Hosts can inspect every session, pair any two past sessions onto a 4×6" sheet, switch photo filters or retroactively apply AI virtual backgrounds to previously taken shots, and export the full event.
-- **Optional owner-controlled digital sharing:** Pair the iPad with a lightweight **Cloudflare Workers + private R2 + D1** relay to enable expiring QR download links, Email (Resend), SMS (Twilio), Slack, and Discord sharing — while keeping all provider API keys strictly on the relay and out of event exports.
+- **Offline-first & durable by default:** Capturing, composing strips and GIFs, and resetting for the next guest all work with zero internet access. Raw originals and composed strips are flushed to disk before acknowledging completion, so even if venue Wi-Fi or printing fails mid-party, every photo stays safe in Host Gallery for post-event printing and export.
+- **Three templates + animated GIF loops:** Single Photo (`1_shot`), classic 3-Shot Strip (`3_strip`), and 4-Shot Grid (`4_grid`), plus optional looping animated GIFs rendered on-device from the same shots.
+- **Virtual backgrounds & Roulette:** Supports both **Apple Vision on-device AI Person Cutout** (no physical backdrop needed) and **Greenscreen chroma-key**, with a **Roulette** mode that puts a different uploaded background behind each shot in a strip.
+- **Smart Dual 2×6" CP1500 printing:** Standard 4×6" dye-sub printers normally print two identical 2×6" strips per sheet. MimicBooth lets guests capture up to 4 sets in a visit and pair any two sets side-by-side onto one 4×6" sheet (with calibrated CP1500 outer margins, center cut ticks, and bottom tear-line safe area), alongside 4×6" Postcard Collage and 4×6" Full Photo layouts.
+- **Customizable per-format strip footers:** Use generated Title, Subtitle, and Logo branding, or upload custom PNG (preserving transparency) and JPEG footer artwork with **Fit (No Crop)** or **Fill (Edge-to-Edge)** sizing, plus optional per-print-format overrides (`Digital`, `Dual 2×6"`, `4×6" Collage`, `4×6" Full Photo`) and a live multi-format preview in the Event Editor.
+- **Host Gallery with retroactive editing:** Protected behind a salted Host PIN (`Keychain`) and designed to pair with iPadOS Guided Access. Hosts can inspect every session, pair any two past sessions onto a 4×6" sheet, change photo filters or retroactively apply AI virtual backgrounds to previously taken shots, and export the full event.
+- **Optional owner-controlled digital sharing:** Pair the iPad with a lightweight **Cloudflare Workers + private R2 + D1** relay to enable expiring QR download links, Email (Resend), SMS (Twilio), one-tap **Post to Slack**, and Discord sharing, while keeping all provider API keys strictly on the relay and out of event exports.
 
 ---
 
@@ -102,10 +102,10 @@ It captures branded photo strips and animated GIF loops directly to local app-pr
 
 ## Architecture & How It Was Built
 
-MimicBooth splits deterministic logic from hardware and UI across three boundaries:
+MimicBooth separates deterministic logic from hardware and UI across three boundaries:
 
-- **`Packages/MimicBoothCore` (Swift 6 Package):** Domain models, booth session state machine, deterministic CoreGraphics strip/GIF/300-DPI print sheet composers, Vision/chroma-key background compositor, durable atomic `EventStore`, portable event bundles, and delivery outbox logic — verified in seconds by **174 automated unit and integration tests** with zero SwiftUI or `AVCaptureSession` dependencies.
+- **`Packages/MimicBoothCore` (Swift 6 Package):** Domain models, booth session state machine, deterministic CoreGraphics strip/GIF/300-DPI print sheet composers, Vision and chroma-key background compositor, durable atomic `EventStore`, portable event bundles, and delivery outbox logic. Verified in seconds by **174 automated unit and integration tests** with zero SwiftUI or `AVCaptureSession` dependencies.
 - **`apps/MimicBoothApp` (SwiftUI + AVFoundation, generated via XcodeGen):** Thin native iPadOS/iOS kiosk shell wrapping `MimicBoothCore`, live camera preview, AirPrint/CP1500 printing, and Host Mode tooling.
 - **`services/mimicbooth-relay` (TypeScript on Cloudflare Workers + R2 + D1):** Optional self-hosted delivery relay holding provider secrets and serving expiring download links.
 
-I built MimicBooth as a sequel to [DiskGoblin](/projects/diskgoblin) to test how far the same coding-agent workflow carries when real cameras, iOS TestFlight signing, dye-sublimation printers, and a real company holiday party enter the picture — including wrapping up the final week remotely from a beach in Saint Martin to my Mac mini at home. Read the full story in **[Building MimicBooth with Coding Agents](/blog/building-mimicbooth-with-coding-agents)**.
+I built MimicBooth as a follow-up to [DiskGoblin](/projects/diskgoblin) to test how far the same coding-agent workflow carries when real cameras, iOS TestFlight signing, dye-sublimation printers, and a company holiday party enter the picture, including wrapping up the final week remotely from a beach in Saint Martin to my Mac mini at home. Read the full story in **[Building MimicBooth with Coding Agents](/blog/building-mimicbooth-with-coding-agents)**.

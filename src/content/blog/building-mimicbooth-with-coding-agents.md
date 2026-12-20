@@ -1,6 +1,6 @@
 ---
 title: 'Building MimicBooth with Coding Agents: From a Beach in Saint Martin to a Holiday Party'
-excerpt: 'What happened when I took my coding-agent software factory out of a pure-software sandbox and into iOS cameras, Swift 6 TestFlight crashes, Canon CP1500 dye-sub printers, and a real company holiday party — orchestrated remotely from Saint Martin.'
+excerpt: 'What happened when I took my coding-agent workflow out of a pure-software sandbox and into iOS cameras, Swift 6 TestFlight crashes, Canon CP1500 printers, and a real company holiday party.'
 publishDate: 'Dec 20 2026'
 isFeatured: true
 featureImage:
@@ -9,29 +9,29 @@ featureImage:
   caption: 'Cutting a MimicBooth TestFlight release from a wooden picnic table in Saint Martin between workout sets on the beach.'
 seo:
   title: 'Building MimicBooth with Coding Agents from the Beach'
-  description: 'Building an offline-first iPad photo booth with coding agents remotely from Saint Martin — and the physical-world moments where human judgment still mattered.'
+  description: 'Building an offline-first iPad photo booth with coding agents, finishing the final sprint from Saint Martin, and seeing where physical testing still matters.'
   image:
     src: '/mimicbooth-beach-coding.jpg'
   pageType: 'article'
 ---
 
-After **[building DiskGoblin with coding agents](/blog/building-diskgoblin-software-factory)**, I had a harder question in mind.
+After **[building DiskGoblin with coding agents](/blog/building-diskgoblin-software-factory)**, I wanted to try a harder test.
 
-DiskGoblin was a clean, deterministic software sandbox: a Rust filesystem scanner and a React treemap. No camera hardware, no mobile code signing, no printers, no party guests tapping an iPad after two drinks.
+DiskGoblin was a clean, predictable software sandbox: a Rust filesystem scanner and a React treemap. No camera hardware, no iOS code signing, no printers, and no party guests tapping an iPad after a couple of drinks.
 
-So I picked a real itch to scratch. Every time I looked at iPad photo booth apps for an occasional party or work event, the options were either clunky, missing basic features I wanted, or priced like enterprise SaaS subscriptions. I wanted an offline-first iPad photo booth with playful personality, AI virtual backgrounds, animated GIFs, smart Canon SELPHY CP1500 printing, and optional self-hosted digital sharing — built in time for our company holiday party.
+I also had a real itch to scratch. Every time I looked at iPad photo booth apps for an occasional party or work event, the options felt clunky, missed features I wanted, or cost way too much for something you only pull out a few times a year. I wanted an offline-first iPad photo booth with AI virtual backgrounds, animated GIFs, Canon SELPHY CP1500 printing, and optional self-hosted sharing, ready in time for our company holiday party.
 
-That became **[MimicBooth](/projects/mimicbooth)**. Over six weeks (November 8 to December 20, 2026), I shipped **54 scoped issues (`MB-000`–`MB-054`)**, **73 pull requests**, **50 logged coding-agent runs**, **174 automated core tests**, and **9 TestFlight builds** — finishing the final sprint remotely from a beach in **Saint Martin** the week before our **Dialogue Joyeuses Fêtes 2026** holiday party.
+That became **[MimicBooth](/projects/mimicbooth)**. Over six weeks (November 8 to December 20, 2026), I shipped **54 scoped issues (`MB-000` to `MB-054`)**, **73 pull requests**, **50 logged coding-agent runs**, **174 automated core tests**, and **9 TestFlight builds**. I wrapped up the final week remotely from a beach in **Saint Martin** right before our **Dialogue Joyeuses Fêtes 2026** holiday party.
 
-Here is how the remote setup worked, where physical reality humbled the agents, and why human judgment turned out to be the real bottleneck.
+Here is how the remote setup worked, where physical devices and printers broke our assumptions, and why human testing still mattered most.
 
 ---
 
-## 1. The Final-Week Sprint from a Beach in Saint Martin
+## 1. The Final Week from a Beach in Saint Martin
 
-The headline setup sounds slightly absurd, so let's make it concrete: I didn't spend six weeks on vacation (sadly!) — I was in **Saint Martin** for the final week before the party, and I was not trying to run Xcode builds over spotty beach Wi-Fi.
+To be clear, I sadly did not spend six weeks on vacation. I was in **Saint Martin** for the last week before the party, and I still wanted to get the app across the finish line without fighting Xcode over beach Wi-Fi.
 
-My **Mac mini** stayed plugged in at home running **herdr**, which I accessed remotely from my phone on the beach using **heelr** over **Tailscale**. When I needed to cut a signed TestFlight build or inspect an archive, I opened my **MacBook Air** at a picnic table; the rest of the time, I was reviewing specs, triaging issues, and dispatching agent runs from my phone between sets on the beach calisthenics bars.
+My **Mac mini** stayed plugged in at home running **herdr**, and I connected to it from my phone on the beach using **heelr** over **Tailscale**. Whenever I needed to cut a signed TestFlight build or inspect an archive, I opened my **MacBook Air** at a picnic table. The rest of the time, I reviewed specs, triaged issues, and dispatched agent runs from my phone between sets on the beach workout bars.
 
 <figure class="my-8">
   <video
@@ -46,16 +46,16 @@ My **Mac mini** stayed plugged in at home running **herdr**, which I accessed re
     <source src="/mimicbooth-beach-timelapse.mp4" type="video/mp4" />
   </video>
   <figcaption class="mt-2 text-center text-xs sm:text-sm text-slate-500">
-    The async loop in Saint Martin: dispatch a scoped issue to the Mac mini at home via heelr over Tailscale, knock out a set on the beach bars, walk back to review the PR.
+    The async loop in Saint Martin: dispatch a scoped issue to the Mac mini at home via heelr over Tailscale, do a set on the beach bars, walk back to review the PR.
   </figcaption>
 </figure>
 
-The only reason an async phone-from-the-beach workflow functioned at all was the same separation of roles I used on DiskGoblin:
+The setup only worked smoothly because I kept the same split of roles I used on DiskGoblin:
 
-- **Architect & Orchestrator (me + Antigravity):** Wrote `docs/architecture.md`, six Architecture Decision Records (`ADR-001` through `ADR-006`), `AGENTS.md`, and bounded issue specifications (`docs/backlog/MB-XXX-*.md`), reviewed diffs, and managed merges.
-- **Implementation Coding Agents (dispatched into isolated Git worktrees `.worktrees/MB-XXX` on the Mac mini):**
-  - **Codex CLI (`openai/gpt-6.1-sol`):** 31 logged runs (stateful SwiftUI/AVFoundation integration, concurrency fixes, CoreGraphics composition, storage/portability, and UI features).
-  - **OpenCode (`openrouter/deepseek/deepseek-v4.1-flash-1017`):** 19 logged runs (bounded domain modules, validators, outbox logic, relay endpoints, and documentation/release slices).
+- **Architect & Orchestrator (me + Antigravity):** Wrote `docs/architecture.md`, six Architecture Decision Records (`ADR-001` through `ADR-006`), `AGENTS.md`, and bounded issue specs (`docs/backlog/MB-XXX-*.md`), then reviewed diffs and handled merges.
+- **Coding Agents (dispatched into isolated Git worktrees `.worktrees/MB-XXX` on the Mac mini):**
+  - **Codex CLI (`openai/gpt-6.1-sol`):** 31 logged runs (SwiftUI and AVFoundation wiring, Swift 6 concurrency fixes, CoreGraphics composition, storage and portability, and larger UI features).
+  - **OpenCode (`openrouter/deepseek/deepseek-v4.1-flash-1017`):** 19 logged runs (bounded domain modules, validators, outbox logic, relay endpoints, and release docs).
 
 <div class="my-8 grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
   <figure class="m-0">
@@ -92,43 +92,43 @@ The only reason an async phone-from-the-beach workflow functioned at all was the
 
 ---
 
-## 2. Architecture That Survives Remote Agent Work
+## 2. Architecture That Holds Up Remotely
 
-Mobile apps are notoriously harder for autonomous agents than CLI tools because you cannot unit-test an `AVCaptureSession` or an AirPrint dialog in headless CI. The trick was designing hard boundaries up front so 90% of the logic could be verified deterministically in seconds:
+Mobile apps are trickier for coding agents than CLI tools because you cannot unit-test an `AVCaptureSession` or an AirPrint sheet in headless CI. To keep feedback fast, I split the codebase so most of the logic could be tested deterministically in a few seconds:
 
-1. **Pure Swift 6 Core (`Packages/MimicBoothCore`):** Domain models, the booth session state machine, EXIF orientation math, CoreGraphics strip/GIF/300-DPI print sheet composers, Vision + chroma-key background replacement, atomic `EventStore` persistence, portable event bundles, and the delivery outbox. It is forbidden from importing `SwiftUI` or `AVCaptureSession`, and every PR must pass `swift test --package-path Packages/MimicBoothCore` (**174 unit and integration tests**).
-2. **Thin Native Shell (`apps/MimicBoothApp`):** Generated via XcodeGen from `project.yml` (agents never hand-edit `.xcodeproj` XML) and verified on every UI PR with `./scripts/verify-ios-sim.sh` plus `./scripts/archive-testflight.sh --verify-only`.
-3. **Offline-First & Relay-Held Secrets (`ADR-003`, `ADR-004`):** Capture, composition, and local durability work 100% offline. Optional digital sharing (expiring QR links, Email via Resend, SMS via Twilio, Slack, and Discord) runs through a lightweight **Cloudflare Workers + private R2 + D1** relay (`services/mimicbooth-relay`) so provider API keys never touch the iPad or exported event bundles.
+1. **Pure Swift 6 Core (`Packages/MimicBoothCore`):** Domain models, the booth session state machine, EXIF orientation math, CoreGraphics strip/GIF/300-DPI print composers, Vision and chroma-key background replacement, atomic `EventStore` storage, portable event bundles, and the delivery outbox. It cannot import `SwiftUI` or `AVCaptureSession`, and every PR has to pass `swift test --package-path Packages/MimicBoothCore` (**174 unit and integration tests**).
+2. **Thin Native Shell (`apps/MimicBoothApp`):** Generated via XcodeGen from `project.yml` so agents never hand-edit `.xcodeproj` XML. Every UI PR ran `./scripts/verify-ios-sim.sh` and `./scripts/archive-testflight.sh --verify-only`.
+3. **Offline-First & Relay-Held Secrets (`ADR-003`, `ADR-004`):** Capture, composition, and local saves work 100% offline. Optional digital sharing (expiring QR links, Email via Resend, SMS via Twilio, Slack, and Discord) goes through a small **Cloudflare Workers + private R2 + D1** relay (`services/mimicbooth-relay`) so provider API keys stay off the iPad and out of exported event files.
 
 ```bash
-# Every PR had to clear these local gates in an isolated worktree
+# Local gates required inside every isolated worktree
 swift test --package-path Packages/MimicBoothCore
 ./scripts/verify-ios-sim.sh
 ./scripts/archive-testflight.sh --verify-only --overwrite
 ```
 
-That gave the agents fast, deterministic feedback. Across **50 logged runs**, **48 were accepted on the first PR (96%)**, with a median active execution time of **5.2 minutes** per issue.
+Across **50 logged runs**, **48 were accepted on the first PR (96%)**, with a median active execution time of **5.2 minutes** per issue.
 
-And then I actually put the app on my phone, my iPad, and a Canon printer — and reality immediately pushed back.
+Then I actually installed the app on my phone, my iPad, and a Canon printer, and found all the things tests do not see.
 
 ---
 
-## 3. Four Moments Where Physical Reality Humbled the Factory
+## 3. Four Things Only Physical Testing Caught
 
-Our initial architecture (`MB-000`) laid out 17 issues. In the end, MimicBooth took **54 issues**. Those extra 37 issues were not scope creep — almost every single one came from **physically holding the device, using the app like a guest, and running it at a real party**.
+My initial backlog (`MB-000`) had 17 issues. By the end, MimicBooth hit **54 issues**. Almost all of those extra 37 issues came from holding the iPad, using the app like a guest, and running it at a real party.
 
-### Moment 1: The Release-Only Swift 6 Crash That Simulator Never Caught (`MB-043`)
-Build `0.1.0 (1)` passed every unit test, compiled cleanly for Simulator, and cleared Release archiving. The second I opened it from TestFlight on my physical iPhone, it crashed immediately.
+### 1. The Release-Only Swift 6 Crash (`MB-043`)
+Build `0.1.0 (1)` passed all unit tests, built cleanly for Simulator, and archived without errors. As soon as I opened it from TestFlight on my iPhone, it crashed on launch.
 
-I pulled the raw `.ips` analytics crash log off my phone and fed it to the orchestrator. Thread 12 (`com.apple.SwiftUI.AsyncRenderer`) had hit a `SIGTRAP` inside `_dispatch_assert_queue_fail` called from `-[UIDynamicProviderColor _resolvedColorWithTraitCollection:]`. The culprit: `enum BrandTokens` had been annotated `@MainActor`, which made Swift 6 insert a MainActor executor assertion inside the dynamic `UIColor` provider closure — and SwiftUI resolves dynamic colors **off the main thread** on `AsyncRenderer` in Release builds.
+I pulled the `.ips` crash log off my phone and handed it to the orchestrator. Thread 12 (`com.apple.SwiftUI.AsyncRenderer`) had hit a `SIGTRAP` inside `_dispatch_assert_queue_fail`, called from `-[UIDynamicProviderColor _resolvedColorWithTraitCollection:]`. The problem was `@MainActor` on `enum BrandTokens`. Under Swift 6, that inserted a MainActor executor check inside the dynamic `UIColor` provider closure, and SwiftUI resolves dynamic colors off the main thread in Release builds.
 
-Removing `@MainActor` from `BrandTokens` and marking `adaptive(light:dark:)` `nonisolated` fixed it completely, and we verified zero MainActor assertions remained in the Release dSYM disassembly before shipping Build 2. No simulator test would ever have caught that.
+Removing `@MainActor` from `BrandTokens` and marking `adaptive(light:dark:)` `nonisolated` fixed it. We checked the Release dSYM disassembly to confirm no MainActor checks remained before cutting Build 2. Simulator never caught it.
 
-### Moment 2: Real Usage Exposed Product Flaws Upfront Specs Missed (`MB-044`–`MB-051`)
-Once the app was running in my hands on iPad, practical UX issues popped up immediately:
-- **Tall-strip hit-testing bug (`MB-044`):** In Host Gallery, tapping a 3-shot strip with an animated GIF only worked if you tapped the date label, not the photo itself — because SwiftUI's `.scaledToFill()` thumbnail overflowed its visual clip bounds and intercepted gestures weirdly. Isolating the image inside a fixed `.overlay` with `.allowsHitTesting(false)` and `.contentShape(...)` fixed it.
-- **The Canon CP1500 identical-strip problem (`MB-045`–`MB-046`):** Dye-sub 4×6" printers print two 2×6" strips side-by-side that you cut apart. Normally you just get two identical copies. That felt wasteful — so we added multi-set visits (guests can take up to 4 sets in one turn and pair *any two different sets* onto one 4×6" sheet, or pair any two past sessions from Host Gallery).
-- **Custom strip footers across incompatible aspect ratios (`MB-048`–`MB-051`):** Replacing the generated title/logo footer with a custom PNG/JPEG banner worked great — until I uploaded a `600×420` (1.4:1) banner for Dual 2×6" printing and watched the top get cropped off on the wider `900×395` (2.3:1) digital strip. That drove **per-print-format footer overrides** (`Digital`, `Dual 2×6"`, `4×6" Collage`, `4×6" Full Photo`) plus a multi-format Live Preview switcher right in the Event Editor.
+### 2. UX Gaps You Only Notice by Using the App (`MB-044` to `MB-051`)
+Once I started tapping around on the iPad, several practical issues stood out right away:
+- **Tall-strip hit-testing bug (`MB-044`):** In Host Gallery, tapping a 3-shot strip with an animated GIF only worked if you tapped the date text, not the image itself. SwiftUI's `.scaledToFill()` thumbnail was overflowing its layout bounds and messing up hit testing. Putting the image in a fixed `.overlay` with `.allowsHitTesting(false)` and an explicit `.contentShape(...)` fixed it.
+- **Avoiding identical 2×6" strips on a Canon CP1500 (`MB-045` to `MB-046`):** Dye-sub 4×6" printers normally print two identical 2×6" strips side-by-side that you cut apart. That felt like a missed opportunity, so we added multi-set visits: guests can take up to 4 sets in a turn and pick any two sets to pair on one 4×6" sheet (or you can pair any two past sessions later in Host Gallery).
+- **Custom footers across different aspect ratios (`MB-048` to `MB-051`):** Uploading a custom PNG or JPEG banner to replace the generated title and logo worked nicely until I tested a `600×420` (1.4:1) banner made for Dual 2×6" printing and saw the top get cropped off on the wider `900×395` (2.3:1) digital strip. That led to optional **per-print-format footer overrides** (`Digital`, `Dual 2×6"`, `4×6" Collage`, `4×6" Full Photo`) and a multi-format Live Preview switcher in the Event Editor.
 
 <figure class="my-8">
   <button
@@ -137,25 +137,25 @@ Once the app was running in my hands on iPad, practical UX issues popped up imme
     aria-label="Enlarge MimicBooth iPad app three-screen showcase"
     aria-haspopup="dialog"
     data-lightbox-src="/mimicbooth-showcase.jpg"
-    data-lightbox-alt="Three MimicBooth iPad screenshots showing the Guest Mode attract screen, the Roulette virtual backgrounds Review screen, and the Dual 2x6 print pairing modal"
+    data-lightbox-alt="Three MimicBooth iPad screenshots showing the Guest Mode attract screen, the Roulette virtual backgrounds Review screen, and the Dual 2x6 print preview modal"
     data-lightbox-caption="MimicBooth on iPad: Guest Mode attract screen, Roulette AI virtual backgrounds on Review, and Dual 2×6 inch print pairing with a custom Joyeuses Fêtes 2026 footer."
   >
     <img src="/mimicbooth-showcase.jpg" alt="MimicBooth iPad showcase showing Attract, Roulette Review, and Dual 2x6 Print Preview screens" class="w-full h-auto rounded-2xl shadow-md transition duration-200 group-hover:shadow-lg" loading="lazy" decoding="async" />
-    <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 group-hover:text-primary">Click or press Enter to enlarge screenshot</span>
+    <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 group-hover:text-primary">Click to enlarge screenshot</span>
   </button>
   <figcaption class="mt-2 text-center text-xs sm:text-sm text-slate-500">
     Left to right: Guest Mode attract screen, Review screen with Roulette AI virtual backgrounds, and pairing Set 1 + Set 2 onto one 4×6" print sheet.
   </figcaption>
 </figure>
 
-### Moment 3: Party Night, Venue Wi-Fi, and the Surprise Hit (`MB-052`–`MB-053`)
-We brought the iPad to our **Dialogue holiday party** — and the booth was a hit. People loved the countdown, the animated loops, and the festive Roulette virtual backgrounds. The sleeper favorite for a work party turned out to be **one-tap Post to Slack** (something I hadn't really seen in off-the-shelf photo booth apps — watching strips roll live into the company party channel gave the booth instant energy across the room).
+### 3. Party Night, Venue Wi-Fi, and Post to Slack (`MB-052` to `MB-053`)
+We brought the iPad to our **Dialogue holiday party**, and people had a blast with it. They loved the countdown, the animated loops, and the Roulette virtual backgrounds. The biggest hit for a work party was **one-tap Post to Slack**. I have not really seen that in other photo booth apps, and having strips drop straight into the company party channel made it way more fun for everyone in the room.
 
-Of course, real-world event ops struck right on cue: the **printer wouldn't cooperate with the venue network** that night.
+On the flip side, the **printer would not connect properly on the venue network** that night.
 
-Because MimicBooth was designed **offline-first** (`ADR-003`), it still saved the day — nobody lost a single photo, and every raw original and rendered strip stayed safely on the iPad so I can print strips on request afterward. When I sat down with my Canon CP1500 at home to test printing from **Host Gallery → Pair Strips**, I immediately noticed a gap: `SessionRecord` hadn't persisted which virtual background each guest had picked, and Pair Strips didn't let me add or change virtual backgrounds!
+Because MimicBooth saves everything locally first (`ADR-003`), it still saved the day. Every raw photo and rendered strip stayed on the iPad, so I can print strips on request afterward. When I tried printing paired strips at home on my Canon CP1500 from **Host Gallery → Pair Strips**, I noticed another miss: `SessionRecord` had not saved which virtual background each guest picked, and Pair Strips did not have background controls.
 
-Two issues later (`MB-052` and `MB-053`), sessions save their render settings durably, and Host Gallery lets you swap photo filters or **retroactively apply Apple Vision AI Person Cutout + virtual backgrounds** to already-captured photos right inside Pair Strips and Session Detail.
+Two issues later (`MB-052` and `MB-053`), sessions persist their filter and background settings, and Host Gallery lets you change filters or **retroactively add Apple Vision AI Person Cutout and virtual backgrounds** to older photos right inside Pair Strips and Session Detail.
 
 <figure class="my-8 max-w-sm mx-auto">
   <button
@@ -165,18 +165,18 @@ Two issues later (`MB-052` and `MB-053`), sessions save their render settings du
     aria-haspopup="dialog"
     data-lightbox-src="/mimicbooth-sharing.jpg"
     data-lightbox-alt="MimicBooth Guest Mode sharing screen showing Send by Email, Text me the link, Post to Slack confirmation message, and Post to Discord"
-    data-lightbox-caption="One-tap Post to Slack was a huge hit at the company holiday party — strips drop straight into the event channel while bot tokens stay safely on the Cloudflare relay."
+    data-lightbox-caption="One-tap Post to Slack was a big hit at the company holiday party. Strips post straight to the event channel while bot tokens stay on the Cloudflare relay."
   >
     <img src="/mimicbooth-sharing.jpg" alt="MimicBooth Guest Mode sharing screen with Post to Slack confirmation" class="w-full h-auto rounded-2xl shadow-md transition duration-200 group-hover:shadow-lg" loading="lazy" decoding="async" />
     <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 group-hover:text-primary">Click to enlarge screenshot</span>
   </button>
   <figcaption class="mt-2 text-center text-xs sm:text-sm text-slate-500">
-    One-tap <strong>Post to Slack</strong> turned out to be the sleeper hit of the work party.
+    One-tap <strong>Post to Slack</strong> turned out to be a big hit for a work party.
   </figcaption>
 </figure>
 
-### Moment 4: Calibrating Paper with a Phone Photo (`MB-054`)
-Once I printed the first real paired strips on the Canon SELPHY CP1500, I held the sheet up to the light and snapped a phone photo:
+### 4. Fixing Print Alignment from a Phone Photo (`MB-054`)
+Once I printed a real paired sheet on the Canon SELPHY CP1500 at home, I snapped a photo of it to inspect the alignment:
 
 <figure class="my-8 max-w-md mx-auto">
   <button
@@ -186,36 +186,36 @@ Once I printed the first real paired strips on the Canon SELPHY CP1500, I held t
     aria-haspopup="dialog"
     data-lightbox-src="/mimicbooth-print-cp1500.jpg"
     data-lightbox-alt="A freshly printed 4x6 Canon SELPHY CP1500 sheet held by hand, showing two 2x6 festive photo strips with Dialogue Joyeuses Fêtes 2026 banners and Roulette holiday backgrounds"
-    data-lightbox-caption="First physical CP1500 print from the Dialogue holiday party. Look closely at the bottom dotted perforation clipping the banner and the tight right edge — both fixed in MB-054."
+    data-lightbox-caption="First physical CP1500 print from the Dialogue holiday party. The bottom dotted perforation clipped the banner slightly and the right column had almost no outer margin, both fixed in MB-054."
   >
     <img src="/mimicbooth-print-cp1500.jpg" alt="Physical Canon SELPHY CP1500 dual 2x6 photo strip print held in hand" class="w-full h-auto rounded-2xl shadow-md transition duration-200 group-hover:shadow-lg" loading="lazy" decoding="async" />
-    <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 group-hover:text-primary">Click or press Enter to enlarge photo</span>
+    <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 group-hover:text-primary">Click to enlarge photo</span>
   </button>
   <figcaption class="mt-2 text-center text-xs sm:text-sm text-slate-500">
-    Real CP1500 print from the Dialogue holiday party. Spotting the bottom perforated tear line clipping the banner and the zero-margin right column drove <code>MB-054</code>.
+    Real CP1500 print from the Dialogue holiday party. Spotting the bottom perforated tear line clipping the banner and the missing right margin drove <code>MB-054</code>.
   </figcaption>
 </figure>
 
-The print looked great overall — *except* two physical dye-sub quirks jumped right off the paper:
-1. The CP1500's **bottom perforated tear line** clipped the bottom few millimeters of the *Joyeuses Fêtes* banner (even though there was plenty of unused white buffer right above the banner).
-2. Because there is zero overscan in the center of a 4×6" sheet (`x = 600`) while outer edges get overscan plus a slight rightward paper-feed bias, symmetric `36 px` margins gave a huge `72 px` center gap and **nearly zero margin on the right edge**.
+Overall it came out great, except for two physical printer quirks you could see immediately on paper:
+1. The CP1500's **bottom perforated tear line** clipped a few millimeters off the bottom of the *Joyeuses Fêtes* banner, even though there was unused white space right above it.
+2. Symmetric `36 px` margins on each half left a wide `72 px` gap in the middle (where there is no overscan) while outer overscan and a slight right feed shift ate almost the entire margin on the right column.
 
-Feeding that single phone photo back into the loop led directly to `MB-054`: lifting the `600×420` banner up to add a `72 px` (~6 mm) bottom safe margin above the perforation, and mirroring both photo columns symmetrically inward (`56 px` outer left/right margins, `48 px` center gutter) — verified with pixel-level unit tests and shipped in Build 9.
+That single photo turned into `MB-054`: moving the `600×420` banner up to leave a `72 px` (~6 mm) bottom safe margin above the dotted line, and shifting both photo columns inward toward the center (`56 px` outer margins on left and right, `48 px` center gutter), backed by pixel-level tests and shipped in Build 9.
 
 ---
 
-## 4. What This Taught Me (And What's Next for MimicBooth)
+## 4. Takeaways and What's Next
 
-1. **Remote agentic coding works — *if* the architecture absorbs the distance.** Running `herdr` on a Mac mini at home and steering it via `heelr` over Tailscale from Saint Martin only felt calm because `MimicBoothCore` had 174 fast deterministic tests, strict `AGENTS.md` scope boundaries, and automated Simulator + Release archive gates.
-2. **Agent velocity doesn't replace physical-world judgment.** Across 50 logged runs, coding agents spent only **6.9 hours of active execution time** producing ~26,000 lines of Swift and TypeScript. Every single major product leap — fixing the Release-only Swift 6 color crash, inventing 4-set dual-strip pairing, adding per-format custom footers, making Gallery virtual backgrounds retroactive, and calibrating CP1500 tear-line margins — came from **physically holding the iPad, throwing a real party, and looking at real paper**.
-3. **Offline-first is a feature, not an edge case.** Venue Wi-Fi will betray you. Treating local disk durability as the primary contract turned a printer-network hiccup into a non-event.
+1. **Remote coding-agent setups work when the architecture does the heavy lifting.** Running `herdr` on a Mac mini at home and connecting via `heelr` over Tailscale from Saint Martin felt predictable because `MimicBoothCore` had 174 fast tests, strict `AGENTS.md` file-scope limits, and automated Simulator and Release archive checks.
+2. **Fast code generation still depends on human testing and judgment.** Across 50 logged runs, coding agents spent **6.9 hours of active execution time** writing roughly 26,000 lines of Swift and TypeScript. Every important product call (tracking down the Release-only Swift 6 crash, adding 4-set dual-strip pairing, splitting custom footers per format, adding retroactive AI backgrounds in Gallery, and calibrating CP1500 paper margins) came from physically testing the app and using it at an actual event.
+3. **Offline-first pays for itself immediately.** Venue Wi-Fi is unreliable. Treating durable local storage as the baseline meant a printer network issue did not ruin the night.
 
 ### Want to Try MimicBooth?
-MimicBooth is currently on **TestFlight**. If you have a holiday party, birthday, or team event coming up and want to test it on your iPad (or iPhone), **[reach out on my contact page](/contact)** and I'll happily send you a TestFlight invite.
+MimicBooth is currently on **TestFlight**. If you have a holiday party or team event coming up and want to try it on your iPad (or iPhone), **[reach out on my contact page](/contact)** and I will gladly send an invite.
 
-From here, my plan is to ship a **free public release** and **open-source the codebase** so anyone technical can bring their own **Cloudflare Workers + R2 + D1** hosting for the optional digital sharing relay — and I'm also exploring a **paid, hosted option** for people who just want a no-fuss setup without touching Cloudflare or API keys.
+My plan from here is to do a **free release** and **publish the source code** so anyone who wants to self-host can bring their own **Cloudflare Workers + R2 + D1** setup for digital sharing. I am also thinking about offering a **paid hosted option** for people who want a no-fuss setup without touching Cloudflare or API keys.
 
-You can check out the full feature overview on the **[MimicBooth project page](/projects/mimicbooth)**, or read how this workflow started in **[Building DiskGoblin with Coding Agents](/blog/building-diskgoblin-software-factory)**.
+You can browse the full feature list on the **[MimicBooth project page](/projects/mimicbooth)**, or read the earlier experiment in **[Building DiskGoblin with Coding Agents](/blog/building-diskgoblin-software-factory)**.
 
 ---
 
@@ -224,7 +224,7 @@ You can check out the full feature overview on the **[MimicBooth project page](/
 
 ### Scope of Recorded Telemetry
 
-The MimicBooth telemetry ledger (`docs/experiments/runs/*.json`) contains **50 schema-validated JSON records** spanning `MB-001` through `MB-054` (November 8 to December 20, 2026). The initial architecture & backlog setup (`MB-000`) and a small number of manual/maintenance PRs are outside the 50-run coding-agent ledger.
+The MimicBooth telemetry ledger (`docs/experiments/runs/*.json`) contains **50 schema-validated JSON records** spanning `MB-001` through `MB-054` (November 8 to December 20, 2026). The initial architecture and backlog setup (`MB-000`) and a small number of manual or maintenance PRs are outside the 50-run coding-agent ledger.
 
 ### Cohort Summary
 
@@ -232,12 +232,12 @@ The MimicBooth telemetry ledger (`docs/experiments/runs/*.json`) contains **50 s
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Codex CLI** | `openai/gpt-6.1-sol` | 31 | 30 / 31 (96.8%) | 31 / 31 (100%) | 4.6 | 6.4 | 198.9 |
 | **OpenCode** | `openrouter/deepseek/deepseek-v4.1-flash-1017` | 19 | 18 / 19 (94.7%) | 19 / 19 (100%) | 8.5 | 11.4 | 216.4 |
-| **Combined** | — | **50** | **48 / 50 (96.0%)** | **50 / 50 (100%)** | **5.2** | **8.3** | **415.4 (6.9 h)** |
+| **Combined** | All models | **50** | **48 / 50 (96.0%)** | **50 / 50 (100%)** | **5.2** | **8.3** | **415.4 (6.9 h)** |
 
 ### Important Methodological Caveats
 
-- **Task-routing confounding:** Just like on DiskGoblin, tasks were intentionally routed by shape rather than assigned randomly. Harder SwiftUI/AVFoundation integration, Swift 6 concurrency debugging, CoreGraphics composition, and multi-screen UI features were predominantly routed to Codex (`gpt-6.1-sol`), while bounded domain modules, validators, outbox components, relay endpoints, and compliance/release docs were often routed to OpenCode (`deepseek-v4.1-flash-1017`). Treat the table as an operational log, not a controlled model benchmark.
-- **What "active minutes" excludes:** Recorded wall-clock execution measures only the time between dispatching an implementation agent into a prepared worktree and the agent finishing its local verification gates. It intentionally excludes human time spent writing specs, reviewing diffs, debugging TestFlight `.ips` crash logs, running physical iPad/iPhone and Canon CP1500 tests, designing custom holiday banners, and cutting signed TestFlight archives.
-- **Non-first-PR runs:** The two runs not accepted on the first pass were `MB-008` (OpenCode required one automated repair pass) and `MB-053` (Codex passed all build gates on the first try, and during PR review I requested a quick polish pass to preserve `record.templateKind` when re-rendering older sessions after an event template change).
+- **Task-routing confounding:** Just like on DiskGoblin, tasks were routed by shape rather than assigned randomly. Harder SwiftUI/AVFoundation integration, Swift 6 concurrency debugging, CoreGraphics composition, and multi-screen UI features were mostly routed to Codex (`gpt-6.1-sol`), while bounded domain modules, validators, outbox components, relay endpoints, and release docs were often routed to OpenCode (`deepseek-v4.1-flash-1017`). Treat this table as an operational log rather than a controlled model benchmark.
+- **What "active minutes" excludes:** Recorded wall-clock execution measures only the time between dispatching an implementation agent into a prepared worktree and the agent finishing its local verification gates. It excludes human time spent writing specs, reviewing diffs, inspecting TestFlight `.ips` crash logs, testing on physical iPads, iPhones, and the Canon CP1500, designing custom holiday banners, and cutting signed TestFlight archives.
+- **Non-first-PR runs:** The two runs not accepted on the first pass were `MB-008` (OpenCode needed one automated repair pass) and `MB-053` (Codex passed all build gates on the first try, and during PR review I asked for a small polish pass to use `record.templateKind` when re-rendering older sessions after an event template change).
 
 </details>
