@@ -33,8 +33,8 @@ if (seo?.image?.src) {
             </header>
             {
                 featureImage?.src && (
-                    <figure class={featureImage.src === '/diskgoblin-app.png' ? 'max-w-4xl mx-auto mb-9' : 'max-w-2xl mx-auto mb-9 overflow-hidden'}>
-                        {featureImage.src === '/diskgoblin-app.png' ? (
+                    <figure class={['/diskgoblin-app.png', '/mimicbooth-showcase.jpg'].includes(featureImage.src) ? 'max-w-4xl mx-auto mb-9' : 'max-w-2xl mx-auto mb-9 overflow-hidden'}>
+                        {['/diskgoblin-app.png', '/mimicbooth-showcase.jpg'].includes(featureImage.src) ? (
                             <button
                                 type="button"
                                 class="group relative block w-full cursor-zoom-in rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
