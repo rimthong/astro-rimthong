@@ -21,7 +21,7 @@ DiskGoblin was a clean, predictable software sandbox: a Rust filesystem scanner 
 
 I also had a real itch to scratch. Every time I looked at iPad photo booth apps for an occasional party or work event, the options felt clunky, missed features I wanted, or cost way too much for something you only pull out a few times a year. I wanted an offline-first iPad photo booth with AI virtual backgrounds, animated GIFs, Canon SELPHY CP1500 printing, and optional self-hosted sharing, ready in time for our company holiday party.
 
-That became **[MimicBooth](/projects/mimicbooth)**. Over six weeks (November 8 to December 20, 2026), I shipped **54 scoped issues (`MB-000` to `MB-054`)**, **73 pull requests**, **50 logged coding-agent runs**, **174 automated core tests**, and **9 TestFlight builds**. I wrapped up the final week remotely from a beach in **Saint Martin** right before our **Dialogue Joyeuses Fêtes 2026** holiday party.
+That became **[MimicBooth](/projects/mimicbooth)**. Over six weeks (November 8 to December 20, 2026), I shipped **54 scoped issues (`MB-000` to `MB-054`)**, **73 pull requests**, **50 logged coding-agent runs**, **174 automated core tests**, and **9 TestFlight builds**. I wrapped up the final week remotely from a beach in **Saint Martin** right before our holiday party.
 
 Here is how the remote setup worked, where physical devices and printers broke our assumptions, and why human testing still mattered most.
 
