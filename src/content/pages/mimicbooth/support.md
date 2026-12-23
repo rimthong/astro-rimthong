@@ -5,11 +5,11 @@ seo:
   description: 'Setup guide, camera and AirPrint Canon CP1500 troubleshooting, self-hosted relay notes, and contact details for MimicBooth.'
 ---
 
-Need help setting up **MimicBooth** for a party or event? Here are quick answers to the most common setup questions, or email me directly at **[rimthong@gmail.com](mailto:rimthong@gmail.com)**.
+Need help setting up **MimicBooth** for a party or event? Here are quick answers to the most common setup questions, or email me directly at **[alex@rimthong.com](mailto:alex@rimthong.com)**.
 
 - **Overview:** [MimicBooth project page](/projects/mimicbooth)
 - **Privacy:** [MimicBooth Privacy Policy](/mimicbooth/privacy/)
-- **Direct contact:** [rimthong@gmail.com](mailto:rimthong@gmail.com) or [contact page](/contact)
+- **Direct contact:** [alex@rimthong.com](mailto:alex@rimthong.com) or [contact page](/contact)
 
 ---
 
@@ -51,4 +51,4 @@ If you want guests to share strips by **QR code, Email, SMS, Slack, or Discord**
 
 ## Contact & Bug Reports
 
-Running into an issue or have a feature request? Email **[rimthong@gmail.com](mailto:rimthong@gmail.com)** with your device model (iPad/iPhone), iOS version, and what happened. I read every note and reply as quickly as I can.
+Running into an issue or have a feature request? Email **[alex@rimthong.com](mailto:alex@rimthong.com)** with your device model (iPad/iPhone), iOS version, and what happened. I read every note and reply as quickly as I can.

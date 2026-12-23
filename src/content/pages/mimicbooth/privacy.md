@@ -7,7 +7,7 @@ seo:
 
 **Last updated:** December 23, 2026  
 **Developer:** Alexandre Rimthong  
-**Contact:** [rimthong@gmail.com](mailto:rimthong@gmail.com)
+**Contact:** [alex@rimthong.com](mailto:alex@rimthong.com)
 
 ## The short version
 
@@ -69,4 +69,4 @@ If no relay is configured, MimicBooth makes no internet network requests at all.
 
 If MimicBooth's data practices ever change (for example, if an optional hosted sharing service is introduced in a future version), this privacy policy and the App Store privacy nutrition label will be updated before that feature ships.
 
-Questions or privacy requests? Email **[rimthong@gmail.com](mailto:rimthong@gmail.com)** or visit the **[MimicBooth Support page](/mimicbooth/support/)**.
+Questions or privacy requests? Email **[alex@rimthong.com](mailto:alex@rimthong.com)** or visit the **[MimicBooth Support page](/mimicbooth/support/)**.
