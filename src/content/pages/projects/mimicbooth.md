@@ -15,8 +15,9 @@ seo:
 
 It saves branded photo strips and animated GIF loops directly to local app-private storage, works with AirPrint dye-sublimation printers like the **Canon SELPHY CP1500**, and optionally connects to a self-hosted **Cloudflare Workers + R2 + D1** relay for QR, Email, SMS, Slack, and Discord sharing.
 
-- **Availability:** Currently in **TestFlight** beta. Planning a **free release** and **open-source** codebase (bring your own Cloudflare hosting), with an optional paid hosted tier under consideration for anyone who wants a no-fuss setup.
+- **Availability:** Currently in **TestFlight** beta, preparing for a free App Store v1.0 release and **open-source** codebase (bring your own Cloudflare hosting), with an optional paid hosted tier under consideration for anyone who wants a no-fuss setup.
 - **Want to test it for a holiday party?** **[Reach out on the contact page](/contact)** for a TestFlight invite.
+- **Docs & App Store Info:** **[Support](/mimicbooth/support/)** · **[Privacy Policy](/mimicbooth/privacy/)**
 - **Engineering Story:** **[Building MimicBooth with Coding Agents (From a Beach in Saint Martin to a Holiday Party)](/blog/building-mimicbooth-with-coding-agents)**
 
 ---
